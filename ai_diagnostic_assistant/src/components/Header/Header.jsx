@@ -2,7 +2,6 @@ import React from "react";
 import StatusBadge from "./StatusBadge";
 import NotificationButton from "./NotificationButton";
 import UserProfile from "./UserProfile";
-import ThemeToggle from "../../utils/ThemeToggle";
 
 const Header = () => {
   return (
@@ -13,7 +12,6 @@ const Header = () => {
 
       <div className="flex items-center gap-2">
         <NotificationButton hasUnread />
-        <ThemeToggle className="" />
         <div className="h-8 w-px bg-border" />
 
         <UserProfile

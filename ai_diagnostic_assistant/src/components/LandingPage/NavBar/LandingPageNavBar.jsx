@@ -1,42 +1,50 @@
-import React from 'react'
-import Logo from '../../Logo'
-import ThemeToggle from '../../../utils/ThemeToggle'
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import Logo from "../../Logo";
 
 const LandingPageNavBar = () => {
+  const navigate = useNavigate();
+
+  const handleRequestAccess = () => {
+    navigate("/user-auth");
+  };
+
   return (
     <nav className="fixed top-0 w-full z-50 glass-panel bg-bg-light dark:bg-bg-dark border-b border-slate-200 dark:border-white/5">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo + Brand */}
+        {/* Logo */}
         <Logo />
 
-        {/* Navigation Links */}
+        {/* Navigation */}
         <div className="hidden md:flex items-center space-x-10 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <a href="#" className="hover:text-primary transition-colors">
+          <span className="hover:text-primary transition-colors cursor-pointer">
             Features
-          </a>
-          <a href="#" className="hover:text-primary transition-colors">
+          </span>
+          <span className="hover:text-primary transition-colors cursor-pointer">
             Security
-          </a>
-          <a href="#" className="hover:text-primary transition-colors">
+          </span>
+          <span className="hover:text-primary transition-colors cursor-pointer">
             Research
-          </a>
-          <a href="#" className="hover:text-primary transition-colors">
+          </span>
+          <span className="hover:text-primary transition-colors cursor-pointer">
             Compliance
-          </a>
+          </span>
         </div>
 
         {/* CTA */}
         <div className="flex items-center space-x-4">
-          <button className="px-5 py-2.5 rounded-full text-sm font-semibold border border-primary/10 dark:hover:bg-white/5 transition-all">
+          <button
+            onClick={handleRequestAccess}
+            className="px-5 py-2.5 rounded-full text-sm font-semibold
+                       border border-primary/20 text-primary
+                       hover:bg-primary/10 transition-all"
+          >
             Request Access
           </button>
-          <ThemeToggle />
         </div>
-        
-
       </div>
     </nav>
-  )
-}
+  );
+};
 
-export default LandingPageNavBar
+export default LandingPageNavBar;

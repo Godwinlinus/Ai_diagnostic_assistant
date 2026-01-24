@@ -10,6 +10,7 @@ import Settings from './Pages/Settings'
 import Ward from './Pages/Ward'
 import ClinicalWorkSpace from './Pages/ClinicalWorkSpace'
 import Results from './Pages/Results'
+import AuthForm from './Pages/AuthForm'
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
         <Route path="/ward" element={<Ward />} />
         <Route path="/clinical-workspace" element={<ClinicalWorkSpace />} />
         <Route path="/results" element={<Results />} />
+        <Route path="/user-auth" element={<AuthForm />} />
 
       </Routes>
     </>

@@ -8,7 +8,8 @@ import Library from './Pages/Library'
 import Profile from './Pages/Profile'
 import Settings from './Pages/Settings'
 import Ward from './Pages/Ward'
-import FloatingNodeStatus from './components/LandingPage/Footer/FloatingNodeStatus'
+import ClinicalWorkSpace from './Pages/ClinicalWorkSpace'
+import Results from './Pages/Results'
 
 const App = () => {
   return (
@@ -22,8 +23,10 @@ const App = () => {
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/ward" element={<Ward />} />
+        <Route path="/clinical-workspace" element={<ClinicalWorkSpace />} />
+        <Route path="/results" element={<Results />} />
+
       </Routes>
-      <FloatingNodeStatus />
     </>
   )
 }

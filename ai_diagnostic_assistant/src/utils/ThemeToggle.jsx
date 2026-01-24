@@ -19,7 +19,7 @@ const ThemeToggle = () => {
     return (
         <div>
             <button onClick={toggleTheme}>
-                {theme === "light" ? <FaMoon /> : <FaSun />}
+                {theme === "light" ?  <FaSun /> : <FaMoon />}
             </button>
         </div>
     )

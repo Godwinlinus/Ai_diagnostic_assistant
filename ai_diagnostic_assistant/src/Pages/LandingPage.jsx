@@ -3,6 +3,7 @@ import LandingPageNavBar from '../components/LandingPage/NavBar/LandingPageNavBa
 import Hero from '../components/LandingPage/Hero/Hero.jsx'
 import FeaturesSection from '../components/LandingPage/FeaturesSection/FeaturesSection.jsx'
 import Footer from '../components/LandingPage/Footer/Footer.jsx'
+import FloatingNodeStatus from '../components/FloatingNodeStatus.jsx'
 
 const LandingPage = () => {
     return (
@@ -11,6 +12,7 @@ const LandingPage = () => {
             <Hero />
             <FeaturesSection />
             <Footer />
+            <FloatingNodeStatus />
         </div>
     )
 }

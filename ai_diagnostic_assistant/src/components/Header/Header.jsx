@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
 import NotificationButton from "./NotificationButton";
 import UserProfile from "./UserProfile";
@@ -14,12 +15,14 @@ const Header = () => {
         <NotificationButton hasUnread />
         <div className="h-8 w-px bg-border" />
 
-        <UserProfile
-          name="Dr. Sarah Williams"
-          role="Chief Resident"
-          avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuAmXPq_V2u3VHBO4fR49_mkevpYserFQ4pmzkRiNqTh2sXu8idv4LBSBBhDvCrFXLmX-gDtqCm96dQYRSDgSBe62twbzLzQFSlD2rP01jdtAolJVfk9WeCOfPD9wykXl0LpWqurq7FSGo3udIKWMMpLjTAptuQKtmTpKFI9XCjDHHI7MwbWfOVlht_VPjzD2oooVBNiw6cXK1d0u3sutU4AmrzJwXuNM3xmgd2kYLLxO3VtGoT6YsnqHjI5Ys6ljF-kqchmaCELPfw"
-        />
-        
+        {/* Wrap UserProfile with Link */}
+        <Link to="/profile">
+          <UserProfile
+            name="Dr. Sarah Williams"
+            role="Chief Resident"
+            avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuAmXPq_V2u3VHBO4fR49_mkevpYserFQ4pmzkRiNqTh2sXu8idv4LBSBBhDvCrFXLmX-gDtqCm96dQYRSDgSBe62twbzLzQFSlD2rP01jdtAolJVfk9WeCOfPD9wykXl0LpWqurq7FSGo3udIKWMMpLjTAptuQKtmTpKFI9XCjDHHI7MwbWfOVlht_VPjzD2oooVBNiw6cXK1d0u3sutU4AmrzJwXuNM3xmgd2kYLLxO3VtGoT6YsnqHjI5Ys6ljF-kqchmaCELPfw"
+          />
+        </Link>
       </div>
     </header>
   );

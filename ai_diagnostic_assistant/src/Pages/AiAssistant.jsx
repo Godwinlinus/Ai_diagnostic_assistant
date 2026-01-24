@@ -1,7 +1,6 @@
 import React from 'react'
 import Aside from '../components/sideBar/Aside'
 import Header from '../components/Header/Header'
-import FloatingActionButton from '../components/FloatingActionButton'
 import SectionHeader from '../components/AIAssistant/SectionHeader'
 import MediaUploadCard from '../components/AIAssistant/MediaUploadCard'
 import SymptomsInput from '../components/AIAssistant/SymptomsInput'
@@ -28,8 +27,6 @@ const AiAssistant = () => {
             <SampleResultCard />
           </div>
         </CaseInputSection>
-          
-        <FloatingActionButton />
 
       </main>
     </div>

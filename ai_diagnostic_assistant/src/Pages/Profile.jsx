@@ -14,7 +14,7 @@ const DashboardPage = () => {
     name: "Dr. Sarah Jenkins, MD",
     title: "Senior Radiologist | Mayo Clinic",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAIS91p5kMrVIEmtZ6KQbTrWxF_A8oLP-KOnsz1pJG3h4lamr_ZF1OBeBmJQXB0GDcZ7X6i3atgxic1eeIiR3VrX9Zd6fXDIAAyqg5T9c9EQcOSE51k2rdttTJOIQMkEPoLcu-15MDxuDtioZ1b8qkmQLrLal43TYG1CZ0QE4wU515CTzKfvafRNeeX_mg00Clrmhd_b09xC3FVyr-vz7UGWfxUQtT104XPEhvjY1wjPBWN8tOdqT9MSlUEwIHS4eQpoWt8m4k7SnM",
+      "",
     verified: true,
     location: "Rochester, MN",
     license: "License #123456789",

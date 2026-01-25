@@ -8,7 +8,7 @@ const colorMap = {
 
 const GuidelineCard = ({ icon, color, title, description, meta }) => {
   return (
-    <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 rounded-2xl hover:border-primary/50 transition-all cursor-pointer group shadow-sm">
+    <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 rounded-2xl transition-all cursor-pointer group shadow-sm">
       {/* Top icons */}
       <div className="flex items-start justify-between mb-4">
         <div
@@ -20,7 +20,7 @@ const GuidelineCard = ({ icon, color, title, description, meta }) => {
       </div>
 
       {/* Title */}
-      <h4 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">
+      <h4 className="font-bold text-lg mb-2 transition-colors">
         {title}
       </h4>
 
@@ -32,7 +32,7 @@ const GuidelineCard = ({ icon, color, title, description, meta }) => {
       {/* Meta + Open */}
       <div className="flex items-center justify-between text-xs font-bold text-slate-400">
         <span>{meta}</span>
-        <span className="text-primary group-hover:translate-x-1 transition-transform inline-flex items-center">
+        <span className="text-primary transition-transform inline-flex items-center">
           OPEN
           <MdArrowForward className="text-[16px] ml-1" />
         </span>

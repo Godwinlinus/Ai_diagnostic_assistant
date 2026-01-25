@@ -5,9 +5,14 @@ const colorMap = {
   indigo: "bg-indigo-500/10 text-indigo-500",
 };
 
-const ToolCard = ({ icon, color, title, description }) => {
+const ToolCard = ({ 
+  icon, 
+  color, 
+  title, 
+  description 
+}) => {
   return (
-    <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-5 flex items-center gap-5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer group shadow-sm">
+    <div className="bg-surface-dark border border-border-dark rounded-2xl p-5 flex items-center gap-5 cursor-pointer group shadow-sm">
       {/* Icon Circle */}
       <div
         className={`w-16 h-16 rounded-2xl flex items-center justify-center ${colorMap[color]}`}

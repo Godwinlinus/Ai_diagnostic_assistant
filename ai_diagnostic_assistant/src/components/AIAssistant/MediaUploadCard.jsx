@@ -2,46 +2,164 @@ import { useRef, useState } from "react";
 import {
   MdAddAPhoto,
   MdOutlineFileUpload,
+  MdClose,
+  MdErrorOutline,
+  MdCheckCircle
 } from "react-icons/md";
 
 const ACCEPTED_TYPES =
   "image/*,.pdf,.dicom,.dcm,.zip";
 
+const MAX_FILE_SIZE_MB = 50;
+const MAX_TOTAL_FILES = 20;
+
 const MediaUploadCard = () => {
   const fileInputRef = useRef(null);
+
   const [files, setFiles] = useState([]);
+  const [errors, setErrors] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
+  const [uploadState, setUploadState] = useState("idle"); // idle | uploading | success | error
+
+  /* -----------------------------
+     Utilities
+  ------------------------------ */
+  const isDuplicate = (file, existing) =>
+    existing.some(
+      (f) =>
+        f.file.name === file.name &&
+        f.file.size === file.size &&
+        f.file.lastModified === file.lastModified
+    );
+
+  const validateFiles = (incoming) => {
+    const valid = [];
+    const newErrors = [];
+
+    incoming.forEach((file) => {
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        newErrors.push(`${file.name} exceeds ${MAX_FILE_SIZE_MB}MB`);
+        return;
+      }
+
+      if (isDuplicate(file, files)) {
+        newErrors.push(`${file.name} is a duplicate`);
+        return;
+      }
+
+      valid.push({
+        file,
+        progress: 0,
+        status: "pending" // pending | uploading | success | error
+      });
+    });
+
+    if (files.length + valid.length > MAX_TOTAL_FILES) {
+      newErrors.push("Maximum file limit exceeded");
+      return { valid: [], newErrors };
+    }
+
+    return { valid, newErrors };
+  };
+
+  /* -----------------------------
+     Handlers
+  ------------------------------ */
+  const handleFiles = (incomingFiles) => {
+    const { valid, newErrors } = validateFiles(incomingFiles);
+
+    if (newErrors.length) {
+      setErrors((prev) => [...prev, ...newErrors]);
+    }
+
+    if (valid.length) {
+      setFiles((prev) => [...prev, ...valid]);
+    }
+  };
 
   const handleFileSelect = (e) => {
-    const selectedFiles = Array.from(e.target.files);
-    setFiles((prev) => [...prev, ...selectedFiles]);
+    handleFiles(Array.from(e.target.files));
   };
 
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
-
-    const droppedFiles = Array.from(e.dataTransfer.files);
-    setFiles((prev) => [...prev, ...droppedFiles]);
+    handleFiles(Array.from(e.dataTransfer.files));
   };
 
+  const removeFile = (index) => {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const clearAll = () => {
+    setFiles([]);
+    setErrors([]);
+    setUploadState("idle");
+  };
+
+  /* -----------------------------
+     Fake Upload (stub)
+  ------------------------------ */
+  const startUpload = () => {
+    setUploadState("uploading");
+
+    setFiles((prev) =>
+      prev.map((f) => ({ ...f, status: "uploading" }))
+    );
+
+    files.forEach((_, index) => {
+      let progress = 0;
+
+      const interval = setInterval(() => {
+        progress += Math.random() * 15;
+
+        setFiles((prev) =>
+          prev.map((f, i) =>
+            i === index
+              ? {
+                  ...f,
+                  progress: Math.min(progress, 100),
+                  status:
+                    progress >= 100 ? "success" : "uploading"
+                }
+              : f
+          )
+        );
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setUploadState("success");
+        }
+      }, 300);
+    });
+  };
+
+  /* -----------------------------
+     Render
+  ------------------------------ */
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          fileInputRef.current.click();
+        }
+      }}
       onDragOver={(e) => {
         e.preventDefault();
         setIsDragging(true);
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`relative group p-12 transition-all flex flex-col items-center justify-center text-center
-        border-2 border-dashed rounded-xl
+      className={`relative p-12 border-2 border-dashed rounded-xl transition-all flex flex-col items-center text-center
         ${
           isDragging
             ? "border-primary bg-primary/5"
             : "border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark"
         }`}
     >
-      {/* Hidden input */}
+      {/* Hidden Input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -52,39 +170,94 @@ const MediaUploadCard = () => {
       />
 
       {/* Icon */}
-      <div className="w-16 h-16 bg-slate-200 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-6 text-slate-400 dark:text-primary transition-transform">
+      <div className="w-16 h-16 rounded-2xl bg-slate-200 dark:bg-white/5 flex items-center justify-center mb-6 text-primary">
         <MdAddAPhoto className="text-3xl" />
       </div>
 
-      <h4 className="text-lg font-semibold mb-2">
+      <h4 className="text-lg font-bold mb-2">
         Upload Medical Media
       </h4>
 
-      <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm mx-auto mb-8">
-        Drag & drop X-rays, dermoscopy images, PDFs, or clinical photos.
+      <p className="text-sm text-slate-500 max-w-sm mx-auto mb-6">
+        Drag & drop X-rays, PDFs, DICOM files, or ZIP archives.
+        Files are encrypted and processed securely.
       </p>
 
       <button
         onClick={() => fileInputRef.current.click()}
-        className="bg-primary hover:bg-primary-hover text-white px-8 py-3 rounded-xl font-semibold transition-all flex items-center gap-2"
+        className="bg-primary text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 hover:bg-primary/90"
       >
-        <MdOutlineFileUpload className="text-sm" />
+        <MdOutlineFileUpload />
         Select Files
       </button>
 
-      {/* File preview */}
+      {/* Errors */}
+      {errors.length > 0 && (
+        <div className="mt-6 text-left text-sm text-red-500 space-y-1">
+          {errors.map((err, i) => (
+            <div key={i} className="flex gap-2 items-center">
+              <MdErrorOutline />
+              {err}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* File List */}
       {files.length > 0 && (
-        <div className="mt-6 w-full max-w-sm text-left">
-          <p className="text-xs text-slate-400 mb-2">
-            Uploaded files
-          </p>
-          <ul className="space-y-1 text-sm text-slate-600 dark:text-slate-300">
-            {files.map((file, i) => (
-              <li key={i} className="truncate">
-                {file.name}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-8 w-full max-w-md mx-auto space-y-3">
+          <div className="flex justify-between items-center text-xs text-slate-500">
+            <span>{files.length} files selected</span>
+            <button onClick={clearAll} className="hover:underline">
+              Clear all
+            </button>
+          </div>
+
+          {files.map((item, i) => (
+            <div
+              key={i}
+              className="border border-border-dark rounded-lg p-3 flex flex-col gap-2"
+            >
+              <div className="flex justify-between items-center">
+                <span className="truncate text-sm">
+                  {item.file.name}
+                </span>
+                <button
+                  onClick={() => removeFile(i)}
+                  className="text-slate-400 hover:text-red-500"
+                >
+                  <MdClose />
+                </button>
+              </div>
+
+              <div className="h-2 rounded bg-black/10 overflow-hidden">
+                <div
+                  className={`h-full transition-all ${
+                    item.status === "success"
+                      ? "bg-emerald-500"
+                      : "bg-primary"
+                  }`}
+                  style={{ width: `${item.progress}%` }}
+                />
+              </div>
+
+              {item.status === "success" && (
+                <div className="flex items-center gap-1 text-xs text-emerald-500">
+                  <MdCheckCircle />
+                  Uploaded
+                </div>
+              )}
+            </div>
+          ))}
+
+          {uploadState !== "uploading" && (
+            <button
+              onClick={startUpload}
+              className="w-full mt-4 bg-primary text-white py-2 rounded-lg font-bold hover:bg-primary/90"
+            >
+              Start Upload
+            </button>
+          )}
         </div>
       )}
     </div>

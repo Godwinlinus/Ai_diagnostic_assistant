@@ -9,13 +9,13 @@ import {
 const AnalysisHeader = () => (
   <div className="flex items-center justify-between">
     <div className="flex items-center gap-2">
-      <h2 className="text-[10px] font-bold uppercase tracking-widest text-primary">
+      <h2 className="text-[10px] font-bold uppercase tracking-widest">
         MedGemma Analysis
       </h2>
-      <BiAnalyse size={20} className="text-primary" />
+      <BiAnalyse size={20} />
     </div>
 
-    <div className="flex items-center gap-1.5 text-primary">
+    <div className="flex items-center gap-1.5">
       <MdMemory size={16} />
       <span className="text-[10px] font-bold uppercase tracking-wider">
         Local Inference Complete

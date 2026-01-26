@@ -3,11 +3,17 @@ import {
     MdOutlineContrast,
     MdOutlineArrowBack 
  } from "react-icons/md";
+import { Link, useNavigate } from "react-router";
 
 const ImagingHeader = () => (
   <div className="flex items-center justify-between">
     <div className="flex gap-4 items-center">
-      <MdOutlineArrowBack className="text-xl hover:text-primary cursor-pointer" />
+      <Link to="/ai-assistant">
+      <MdOutlineArrowBack 
+        className="text-xl hover:text-primary cursor-pointer"
+      />
+      </Link>
+      
       <h2 className="text-[10px] font-bold uppercase tracking-widest">
         Input Source
       </h2>

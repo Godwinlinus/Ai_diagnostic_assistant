@@ -7,6 +7,7 @@ import {
 } from "react-icons/md";
 
 const ClinicalGuidelinesSection = () => {
+
   return (
     <section>
       {/* Header */}

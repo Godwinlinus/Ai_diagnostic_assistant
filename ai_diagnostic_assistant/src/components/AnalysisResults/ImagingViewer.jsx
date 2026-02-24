@@ -1,4 +1,4 @@
-import { TbAugmentedReality } from "react-icons/tb";
+import { FaEye } from "react-icons/fa";
 
 const ImagingViewer = ({ src, type }) => (
   <div className="relative flex-1 bg-black rounded-2xl overflow-hidden border border-border-light dark:border-border-dark group">

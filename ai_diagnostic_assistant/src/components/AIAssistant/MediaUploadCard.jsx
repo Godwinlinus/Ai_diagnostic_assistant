@@ -13,7 +13,7 @@ const ACCEPTED_TYPES =
 const MAX_FILE_SIZE_MB = 50;
 const MAX_TOTAL_FILES = 20;
 
-const MediaUploadCard = () => {
+const MediaUploadCard = ({ onFilesAdded = () => {}, onFileUploaded = () => {}, uploading, setUploading }) => {
   const fileInputRef = useRef(null);
 
   const [files, setFiles] = useState([]);
@@ -73,7 +73,12 @@ const MediaUploadCard = () => {
     }
 
     if (valid.length) {
-      setFiles((prev) => [...prev, ...valid]);
+      setFiles((prev) => {
+        const updated = [...prev, ...valid]
+        // notify parent of new files (only file objects)
+        try { onFilesAdded(valid.map(v => ({ name: v.file.name, size: v.file.size }))) } catch(e){}
+        return updated
+      });
     }
   };
 
@@ -100,38 +105,56 @@ const MediaUploadCard = () => {
   /* -----------------------------
      Fake Upload (stub)
   ------------------------------ */
-  const startUpload = () => {
-    setUploadState("uploading");
+  const startUpload = async () => {
+    if (!files.length) return
+    setUploadState("uploading")
+    setUploading && setUploading(true)
 
-    setFiles((prev) =>
-      prev.map((f) => ({ ...f, status: "uploading" }))
-    );
+    // create a case on the backend to attach files to
+    let case_id = 'general'
+    try {
+      const res = await fetch('/api/cases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ patient_name: 'Frontend Upload', symptoms: '' })
+      })
+      if (res.ok) {
+        const data = await res.json()
+        case_id = data.id
+      }
+    } catch (e) {
+      console.warn('Could not create case:', e)
+    }
 
-    files.forEach((_, index) => {
-      let progress = 0;
+    // upload files sequentially
+    for (let i = 0; i < files.length; i++) {
+      const item = files[i]
+      setFiles(prev => prev.map((f, idx) => idx === i ? { ...f, status: 'uploading', progress: 5 } : f))
 
-      const interval = setInterval(() => {
-        progress += Math.random() * 15;
+      const form = new FormData()
+      form.append('file', item.file)
+      form.append('case_id', case_id)
 
-        setFiles((prev) =>
-          prev.map((f, i) =>
-            i === index
-              ? {
-                  ...f,
-                  progress: Math.min(progress, 100),
-                  status:
-                    progress >= 100 ? "success" : "uploading"
-                }
-              : f
-          )
-        );
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: form
+        })
 
-        if (progress >= 100) {
-          clearInterval(interval);
-          setUploadState("success");
+        const data = await res.json()
+        if (res.ok) {
+          setFiles(prev => prev.map((f, idx) => idx === i ? { ...f, status: 'success', progress: 100, file_id: data.file_id, url: data.url } : f))
+          onFileUploaded && onFileUploaded(data)
+        } else {
+          setFiles(prev => prev.map((f, idx) => idx === i ? { ...f, status: 'error', progress: 0 } : f))
         }
-      }, 300);
-    });
+      } catch (e) {
+        setFiles(prev => prev.map((f, idx) => idx === i ? { ...f, status: 'error', progress: 0 } : f))
+      }
+    }
+
+    setUploadState('success')
+    setUploading && setUploading(false)
   };
 
   /* -----------------------------

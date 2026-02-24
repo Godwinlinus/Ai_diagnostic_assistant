@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import NotificationButton from "./NotificationButton";
 import UserProfile from "./UserProfile";
@@ -74,6 +74,11 @@ const Header = () => {
 
       {/* Right side */}
       <div className="flex items-center gap-3">
+        {/* Demo / Mock Mode badge */}
+        {/** show badge when server indicates mock mode */}
+        {typeof window !== 'undefined' && (
+          <MockBadge />
+        )}
         <NotificationButton hasUnread />
         <div className="h-8 w-px bg-border" />
         <Link to="/profile">
@@ -85,6 +90,24 @@ const Header = () => {
         </Link>
       </div>
     </header>
+  );
+};
+
+const MockBadge = () => {
+  const [mockMode, setMockMode] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    fetch('/api/status')
+      .then((r) => r.json())
+      .then((j) => { if (mounted && j && j.mock_mode) setMockMode(true); })
+      .catch(() => {});
+    return () => { mounted = false; };
+  }, []);
+
+  if (!mockMode) return null;
+  return (
+    <div className="bg-yellow-500 text-black text-xs font-semibold px-2 py-1 rounded">Demo / Mock Mode</div>
   );
 };
 
